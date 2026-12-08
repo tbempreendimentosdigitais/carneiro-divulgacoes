@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <meta name="description" content="Carneiro Divulgações: composição musical, desenvolvimento de letras, produção com auxílio de inteligência artificial e divulgação musical em diversos ritmos.">
+  <title>Carneiro Divulgações | Composição e Desenvolvimento Musical</title>
+  <style>
+    :root {
+      --navy:#102b50; --blue:#1769aa; --sky:#eaf3fc; --pale:#f5f8fc;
+      --ink:#172b43; --muted:#60748a; --white:#fff; --line:#dce6f0;
+      --shadow:0 18px 50px rgba(16,43,80,.10); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,230,240,.8)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:850;letter-spacing:.04em;color:var(--navy)}
+    .brand-mark{width:42px;height:42px;border-radius:13px;background:var(--navy);display:grid;place-items:center;color:white;font-size:21px}
+    .brand small{display:block;font-size:9px;letter-spacing:.19em;color:var(--blue);font-weight:800;margin-top:-2px}
+    .navlinks{display:flex;align-items:center;gap:25px}
+    .navlinks a{text-decoration:none;font-size:13px;font-weight:700;color:#40566e}
+    .navlinks a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:12px;text-decoration:none;font-weight:800;font-size:14px;transition:.2s;border:1px solid transparent}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 9px 22px rgba(23,105,170,.2)}
+    .btn-light{background:#fff;color:var(--navy);border-color:var(--line)}
+    .hero{background:radial-gradient(circle at 85% 20%,rgba(80,159,222,.35),transparent 30%),linear-gradient(120deg,#102b50 0%,#174b7b 65%,#1769aa 100%);color:white;overflow:hidden;position:relative}
+    .hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-120px;bottom:-260px;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center;padding:92px 0 100px}
+    .eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:850;color:#b9dcfa}
+    h1{font-size:clamp(39px,5.6vw,66px);line-height:1.06;letter-spacing:-.045em;margin:18px 0 22px;max-width:720px}
+    .hero p{font-size:17px;color:#dceafa;max-width:630px;margin:0 0 30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero .btn-light{background:#fff;color:var(--navy)}
+    .hero-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:27px;backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.12)}
+    .sound-icon{width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.15);font-size:29px;margin-bottom:20px}
+    .hero-card h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+    .hero-card p{font-size:14px;margin:0;color:#dceafa}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .hero-tags span{font-size:11px;font-weight:750;padding:7px 10px;border-radius:30px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+    section{padding:82px 0}
+    .section-head{max-width:690px;margin-bottom:34px}
+    .kicker{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+    h2.section-title{font-size:clamp(29px,4vw,42px);line-height:1.13;letter-spacing:-.035em;color:var(--navy);margin:10px 0 13px}
+    .section-head p{color:var(--muted);margin:0;font-size:16px}
+    .services{background:var(--pale)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .service{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:0 8px 25px rgba(16,43,80,.035)}
+    .service-icon{width:48px;height:48px;border-radius:15px;background:var(--sky);display:grid;place-items:center;color:var(--blue);font-size:22px;margin-bottom:17px}
+    .service h3{font-size:18px;color:var(--navy);margin:0 0 8px}
+    .service p{font-size:14px;color:var(--muted);margin:0}
+    .genres{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .genre{border:1px solid #cfe0ef;background:#f5faff;color:#244e75;padding:9px 14px;border-radius:30px;font-size:13px;font-weight:750}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}
+    .about-panel{background:linear-gradient(145deg,#eaf3fc,#f8fbff);border:1px solid #dce9f5;border-radius:26px;padding:34px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between}
+    .about-panel .big-note{font-size:33px;line-height:1.16;font-weight:850;letter-spacing:-.04em;color:var(--navy)}
+    .about-panel .mini{font-size:12px;color:var(--blue);font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+    .about-copy p{color:var(--muted);margin:0 0 15px}
+    .checklist{padding:0;list-style:none;margin:20px 0 0;display:grid;gap:10px}
+    .checklist li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#40566e}
+    .check{color:var(--blue);font-weight:900}
+    .portfolio{background:var(--navy);color:white}
+    .portfolio .kicker{color:#a9d5fa}
+    .portfolio h2.section-title{color:white}
+    .portfolio .section-head p{color:#c9d9e9}
+    .channel-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .channel{background:#183c64;border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:26px;display:flex;gap:18px;align-items:flex-start}
+    .channel-mark{flex:0 0 54px;width:54px;height:54px;border-radius:16px;background:#fff;color:#e12b35;display:grid;place-items:center;font-size:24px}
+    .channel h3{margin:0 0 6px;font-size:19px}
+    .channel p{margin:0 0 15px;color:#c9d9e9;font-size:13px}
+    .channel a{color:#b9dcfa;font-size:13px;font-weight:800;text-decoration:none}
+    .channel a:hover{text-decoration:underline}
+    .notice{background:#f1f7fd;border:1px solid #d8e8f6;border-left:4px solid var(--blue);border-radius:15px;padding:22px 24px}
+    .notice h3{margin:0 0 8px;color:var(--navy);font-size:17px}
+    .notice p{margin:0;color:#526a82;font-size:14px}
+    .contact{background:linear-gradient(135deg,#edf5fc,#fff)}
+    .contact-box{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:26px;padding:35px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+    .contact-box h2{font-size:34px;line-height:1.12;letter-spacing:-.035em;color:var(--navy);margin:9px 0 12px}
+    .contact-box p{color:var(--muted);margin:0}
+    .contact-options{display:grid;gap:12px}
+    .contact-link{display:flex;align-items:center;gap:13px;padding:16px;border:1px solid var(--line);border-radius:15px;text-decoration:none}
+    .contact-link:hover{border-color:#9fc5e6;background:#f8fbff}
+    .contact-link .ico{width:42px;height:42px;border-radius:13px;background:var(--sky);display:grid;place-items:center;color:var(--blue);font-size:19px}
+    .contact-link strong{display:block;color:var(--navy);font-size:14px}
+    .contact-link small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+    footer{background:#0b203b;color:#d7e4f0;padding:27px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    footer strong{letter-spacing:.06em}
+    footer small{color:#a9bfd4}
+    .footer-links{display:flex;gap:18px}
+    .footer-links a{font-size:12px;color:#d7e4f0;text-decoration:none}
+    @media(max-width:800px){
+      .navlinks{display:none}
+      .hero-inner{grid-template-columns:1fr;padding:68px 0 75px;gap:32px}
+      .hero-card{max-width:520px}
+      .grid{grid-template-columns:1fr 1fr}
+      .about-grid{grid-template-columns:1fr;gap:25px}
+      .channel-grid{grid-template-columns:1fr}
+      .contact-box{grid-template-columns:1fr;padding:26px}
+    }
+    @media(max-width:540px){
+      .wrap{width:min(100% - 30px,1120px)}
+      .nav{min-height:67px}
+      .brand{font-size:13px}
+      .brand-mark{width:38px;height:38px}
+      .nav>.btn{padding:10px 12px;font-size:12px}
+      section{padding:62px 0}
+      .grid{grid-template-columns:1fr}
+      .hero p{font-size:15px}
+      .hero-actions .btn{width:100%}
+      .channel{padding:20px}
+      .footer-inner{align-items:flex-start;flex-direction:column}
+      .about-panel{min-height:220px;padding:26px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Carneiro Divulgações - início">
+      <span class="brand-mark">♫</span>
+      <span>CARNEIRO<small>DIVULGAÇÕES</small></span>
+    </a>
+    <nav class="navlinks" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-primary" href="https://t.me/CarneiroDivulgacoes" target="_blank" rel="noopener">Fale conosco ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Composição e desenvolvimento musical</div>
+        <h1>Sua ideia pode se transformar em música.</h1>
+        <p>A Carneiro Divulgações trabalha com composição de letras, desenvolvimento musical e divulgação. Do primeiro conceito à música produzida, em diferentes ritmos e estilos.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="https://t.me/CarneiroDivulgacoes" target="_blank" rel="noopener">Solicitar atendimento ↗</a>
+          <a class="btn" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#portfolio">Conhecer trabalhos</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="sound-icon">♫</div>
+        <h2>Composição com identidade. Desenvolvimento com cuidado.</h2>
+        <p>Letras originais, revisão, estruturação e produção musical com auxílio de ferramentas de inteligência artificial.</p>
+        <div class="hero-tags"><span>Arrocha</span><span>Forró</span><span>Pagode</span><span>Gospel</span><span>Outros ritmos</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="services" id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Como podemos ajudar</div>
+        <h2 class="section-title">Serviços para tirar seu projeto musical do papel.</h2>
+        <p>Atendimento para artistas, intérpretes e pessoas que desejam desenvolver uma música ou um repertório próprio.</p>
+      </div>
+      <div class="grid">
+        <article class="service"><div class="service-icon">✍</div><h3>Composição personalizada</h3><p>Criação de letras originais a partir de uma ideia, tema, história ou mensagem apresentada pelo cliente.</p></article>
+        <article class="service"><div class="service-icon">▤</div><h3>Revisão e estruturação</h3><p>Ajustes de escrita, organização de versos, pré-refrão, refrão e demais partes da composição.</p></article>
+        <article class="service"><div class="service-icon">♫</div><h3>Desenvolvimento musical</h3><p>Desenvolvimento de uma versão musical no estilo e no ritmo desejados, com auxílio de ferramentas de IA.</p></article>
+        <article class="service"><div class="service-icon">◉</div><h3>Produção com IA</h3><p>Transformação da composição em uma demonstração musical, conforme as características combinadas para o projeto.</p></article>
+        <article class="service"><div class="service-icon">↗</div><h3>Divulgação musical</h3><p>Oportunidades de divulgação de músicas e artistas por meio dos canais e projetos disponíveis.</p></article>
+        <article class="service"><div class="service-icon">▣</div><h3>Projetos personalizados</h3><p>Converse sobre sua necessidade para avaliar o formato de trabalho mais adequado ao seu projeto.</p></article>
+      </div>
+      <div class="genres" aria-label="Estilos musicais atendidos">
+        <span class="genre">Arrocha</span><span class="genre">Forró</span><span class="genre">Pagode</span><span class="genre">Sertanejo</span><span class="genre">Gospel</span><span class="genre">Outros estilos</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap about-grid">
+      <div class="about-panel">
+        <div class="mini">Carneiro Divulgações</div>
+        <div class="big-note">Ideias bem trabalhadas merecem ganhar forma em música.</div>
+        <div style="font-size:13px;color:#54718e;font-weight:700">Composição • Estruturação • Desenvolvimento</div>
+      </div>
+      <div class="about-copy">
+        <div class="kicker">Sobre o trabalho</div>
+        <h2 class="section-title">A música começa na ideia. O cuidado está em cada etapa.</h2>
+        <p>A Carneiro Divulgações atua na criação e no desenvolvimento de composições musicais. As letras autorais são compostas, revisadas e estruturadas com atenção à mensagem, à organização e à proposta de cada música.</p>
+        <p>Os projetos podem seguir diferentes ritmos e estilos, de acordo com a intenção apresentada pelo cliente.</p>
+        <ul class="checklist">
+          <li><span class="check">✓</span><span>Composições desenvolvidas a partir da proposta do cliente.</span></li>
+          <li><span class="check">✓</span><span>Revisão e organização das letras antes do desenvolvimento musical.</span></li>
+          <li><span class="check">✓</span><span>Comunicação clara sobre o uso de ferramentas de inteligência artificial.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Trabalhos publicados</div>
+        <h2 class="section-title">Conheça nosso portfólio musical.</h2>
+        <p>Confira músicas produzidas e publicadas nos canais do YouTube que fazem parte dos projetos da Carneiro Divulgações.</p>
+      </div>
+      <div class="channel-grid">
+        <article class="channel">
+          <div class="channel-mark">▶</div>
+          <div><h3>Arrocha Gospel Hits</h3><p>Repertórios, composições e produções no segmento do arrocha gospel.</p><a href="https://youtube.com/@arrochagospelhits" target="_blank" rel="noopener">Visitar canal no YouTube ↗</a></div>
+        </article>
+        <article class="channel">
+          <div class="channel-mark">▶</div>
+          <div><h3>Rise in Praise</h3><p>Composições e produções musicais voltadas à música gospel.</p><a href="https://youtube.com/@riseinpraise" target="_blank" rel="noopener">Visitar canal no YouTube ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ia">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Transparência na produção</div>
+        <h2 class="section-title">Sobre o uso de inteligência artificial.</h2>
+      </div>
+      <div class="notice">
+        <h3>Uma informação importante sobre as versões musicais</h3>
+        <p>As produções musicais são desenvolvidas com auxílio de ferramentas de inteligência artificial, seguindo o ritmo, as características e as referências combinadas com o cliente. Por se tratar de uma reprodução gerada por IA, o resultado pode apresentar variações e não garantir igualdade exata com uma referência. O trabalho busca alcançar a proposta desejada, respeitando as características do estilo musical escolhido.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <div class="kicker">Vamos conversar?</div>
+          <h2>Tem uma ideia ou projeto musical?</h2>
+          <p>Entre em contato para solicitar uma composição, conhecer os serviços de desenvolvimento musical ou consultar possibilidades de divulgação.</p>
+        </div>
+        <div class="contact-options">
+          <a class="contact-link" href="https://t.me/CarneiroDivulgacoes" target="_blank" rel="noopener">
+            <span class="ico">➤</span><span><strong>Telegram</strong><small>@CarneiroDivulgacoes</small></span>
+          </a>
+          <a class="contact-link" href="mailto:suporte.tnsdigital@gmail.com?subject=Contato%20-%20Carneiro%20Divulga%C3%A7%C3%B5es">
+            <span class="ico">✉</span><span><strong>E-mail profissional</strong><small>suporte.tnsdigital@gmail.com</small></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div><strong>CARNEIRO DIVULGAÇÕES</strong><br><small>Composição e Desenvolvimento Musical</small></div>
+    <div class="footer-links"><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a></div>
+    <small>© <span id="year"></span> Carneiro Divulgações</small>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
